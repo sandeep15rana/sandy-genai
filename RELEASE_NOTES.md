@@ -2,6 +2,23 @@
 
 # Release Notes
 
+## v0.3.0 — 2025-09-01
+
+New: Web UI integrated with mock API (REST + Socket.IO) for live chat.
+
+- Chats list fetched server-side from `GET /chats`
+- Thread fetch + live updates via `socket.io-client` and `room:join`
+- Sending messages calls `POST /chats/:id/messages` with optimistic UI
+
+Snippet (`apps/web/components/ClientThread.tsx`):
+```tsx
+const onNew = (payload:{chatId:string; msg: Message}) => {
+  if (payload.chatId !== chatId) return;
+  setMessages(prev => [...prev, payload.msg]);
+};
+socket.on("message:new", onNew);
+```
+
 ## v0.2.0 — 2025-09-01
 
 New: Mock backend API scaffold (`apps/api`) using NestJS style with Fastify and Socket.IO.

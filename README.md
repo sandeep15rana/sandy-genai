@@ -1,6 +1,6 @@
 % IndiaChat (Web‑First)
 
-# IndiaChat (Web‑First) 1
+# IndiaChat (Web‑First)
 
 A WhatsApp‑style, end‑to‑end encrypted chat built for the web first. This repo follows a monorepo layout with a Next.js frontend and a NestJS backend wired for realtime messaging.
 

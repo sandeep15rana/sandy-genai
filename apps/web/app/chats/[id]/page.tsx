@@ -1,24 +1,30 @@
 import ChatSidebar from "@/components/ChatSidebar";
 import ChatHeader from "@/components/ChatHeader";
-import MessageList from "@/components/MessageList";
-import MessageComposer from "@/components/MessageComposer";
+import { getApiUrl, getWsUrl } from "@/lib/config";
+import ClientThread from "@/components/ClientThread";
 
-export default function ChatThreadPage() {
-  const messages = [
-    { id: "1", me: false, text: "Hey! How are you?", at: "10:12" },
-    { id: "2", me: true, text: "All good. You?", at: "10:13" },
-    { id: "3", me: false, text: "Doing great. Let's catch up soon.", at: "10:14" },
-  ];
+type Chat = { id: string; name: string; last?: string };
+type Message = { id: string; chatId: string; from: string; text: string; at: string };
+
+export default async function ChatThreadPage({ params }: { params: { id: string } }) {
+  const api = getApiUrl();
+  const ws = getWsUrl();
+  const [chatsRes, msgsRes] = await Promise.all([
+    fetch(`${api}/chats`, { cache: "no-store" }),
+    fetch(`${api}/chats/${params.id}/messages`, { cache: "no-store" }),
+  ]);
+  const chats: Chat[] = await chatsRes.json();
+  const messages: Message[] = await msgsRes.json();
+  const chat = chats.find(c => c.id === params.id) || { id: params.id, name: params.id };
 
   return (
     <div className="flex h-[100dvh]">
       <aside className="hidden md:block w-80 border-r">
-        <ChatSidebar />
+        <ChatSidebar chats={chats} />
       </aside>
       <main className="flex-1 flex flex-col">
-        <ChatHeader name="Aarav" status="online" />
-        <MessageList messages={messages} />
-        <MessageComposer onSend={(t)=>console.log("send", t)} />
+        <ChatHeader name={chat.name} status="online" />
+        <ClientThread chatId={params.id} apiUrl={api} wsUrl={ws} initialMessages={messages} />
       </main>
     </div>
   );
