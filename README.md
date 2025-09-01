@@ -52,3 +52,16 @@ Contributions and conventions: see `AGENTS.md`.
   - From `apps/api`: `pnpm prisma:generate`
   - Create schema: `pnpm prisma:migrate` (creates initial migration) or `pnpm db:push` for prototyping.
 - The API currently uses an in-memory mock store. We will switch incrementally to Prisma repositories backed by Postgres.
+
+## Inspecting Data
+
+- Postgres via Docker:
+  - `docker exec -it indiachat_postgres psql -U indiachat -d indiachat`
+  - List tables: `\dt`
+  - Recent conversations: `SELECT id, kind, title, "createdAt" FROM "Conversation" ORDER BY "createdAt" DESC LIMIT 5;`
+  - Recent messages: `SELECT id, "conversationId", body, "createdAt" FROM "Message" ORDER BY "createdAt" DESC LIMIT 10;`
+  - Exit: `\q`
+- Prisma Studio (GUI): `pnpm --filter api prisma:generate && pnpm --filter api prisma studio`
+- Redis (not yet used by app):
+  - `docker exec -it indiachat_redis redis-cli`
+  - `PING`, `DBSIZE`, `SCAN 0 COUNT 100`

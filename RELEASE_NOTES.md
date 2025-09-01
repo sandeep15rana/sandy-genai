@@ -2,6 +2,14 @@
 
 # Release Notes
 
+## v0.4.1 — 2025-09-01
+
+Docs: Added Postgres and Redis inspection commands to README.
+
+- How to open `psql`, list tables, query conversations/messages
+- Prisma Studio command for GUI browsing
+- Redis note: not used yet; basic CLI checks included
+
 ## v0.4.0 — 2025-09-01
 
 New: Database and Redis setup with Prisma scaffolding.
