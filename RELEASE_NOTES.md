@@ -2,6 +2,15 @@
 
 # Release Notes
 
+## v0.4.0 — 2025-09-01
+
+New: Database and Redis setup with Prisma scaffolding.
+
+- Docker Compose for Postgres 15 and Redis 7 (`docker-compose.yml`)
+- Prisma schema (`apps/api/prisma/schema.prisma`) and scripts
+- `apps/api/.env.example` with `DATABASE_URL` and `REDIS_URL`
+- Nest `PrismaService` scaffold for future repositories
+
 ## v0.3.0 — 2025-09-01
 
 New: Web UI integrated with mock API (REST + Socket.IO) for live chat.

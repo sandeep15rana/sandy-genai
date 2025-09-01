@@ -43,3 +43,12 @@ Environment (examples):
 - Architecture: `docs/architecture.md`
 
 Contributions and conventions: see `AGENTS.md`.
+ 
+## Database & Redis (Local)
+
+- Start services: `docker compose up -d` (Postgres on `5432`, Redis on `6379`).
+- API env: copy `apps/api/.env.example` to `apps/api/.env` and adjust if needed.
+- Prisma (first time):
+  - From `apps/api`: `pnpm prisma:generate`
+  - Create schema: `pnpm prisma:migrate` (creates initial migration) or `pnpm db:push` for prototyping.
+- The API currently uses an in-memory mock store. We will switch incrementally to Prisma repositories backed by Postgres.
