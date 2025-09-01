@@ -1,0 +1,61 @@
+% Release Notes
+
+# Release Notes
+
+## v0.2.0 — 2025-09-01
+
+New: Mock backend API scaffold (`apps/api`) using NestJS style with Fastify and Socket.IO.
+
+- Endpoints: `GET /health`, `GET /chats`, `GET /chats/:id/messages`, `POST /chats/:id/messages`
+- Realtime: Socket.IO gateway emits `message:new` to `chat:{id}` rooms
+- In-memory store for chats/messages for quick prototyping
+
+Code sample (`apps/api/src/routes/chats.controller.ts`):
+
+```ts
+@Post(':id/messages')
+postMessage(@Param('id') id: string, @Body() body: { from: string; text: string }) {
+  const msg = this.store.addMessage(id, body.from, body.text);
+  this.gateway.emitNewMessage(id, msg);
+  return msg;
+}
+```
+
+## v0.1.0 — 2025-09-01
+
+New: Initial web frontend scaffold (Next.js 14 + Tailwind) for WhatsApp‑style chat UI.
+
+- Pages: `app/page.tsx`, `app/chats/page.tsx`, `app/chats/[id]/page.tsx`
+- Components: `ChatSidebar`, `ChatHeader`, `MessageList`, `MessageComposer`
+- Styling/Config: Tailwind (`tailwind.config.ts`, `postcss.config.js`), `globals.css`, `next.config.js`, TypeScript config
+- Commands: from `apps/web` → `npm i` / `pnpm i`, then `npm run dev` / `pnpm dev`
+
+Example snippet (`apps/web/components/MessageComposer.tsx`):
+
+```tsx
+"use client";
+import { useState } from "react";
+
+export default function MessageComposer({ onSend }:{ onSend:(t:string)=>void }) {
+  const [text,setText]=useState("");
+  const send = () => {
+    if (!text.trim()) return;
+    onSend(text.trim());
+    setText("");
+  };
+  return (
+    <div className="border-t p-3 flex items-center gap-2 bg-white">
+      <input
+        className="flex-1 rounded-full border px-4 py-2 text-sm focus:outline-none"
+        placeholder="Type a message"
+        value={text}
+        onChange={e=>setText(e.target.value)}
+        onKeyDown={e=>e.key==="Enter"&&send()}
+      />
+      <button className="rounded-full bg-green-600 text-white px-4 py-2 text-sm" onClick={send}>Send</button>
+    </div>
+  );
+}
+```
+
+Next planned step: integrate a mock backend API for chat lists and message send/receive.
