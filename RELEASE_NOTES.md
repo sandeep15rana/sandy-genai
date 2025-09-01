@@ -2,6 +2,40 @@
 
 # Release Notes
 
+## v0.4.1 — 2025-09-01
+
+Docs: Added Postgres and Redis inspection commands to README.
+
+- How to open `psql`, list tables, query conversations/messages
+- Prisma Studio command for GUI browsing
+- Redis note: not used yet; basic CLI checks included
+
+## v0.4.0 — 2025-09-01
+
+New: Database and Redis setup with Prisma scaffolding.
+
+- Docker Compose for Postgres 15 and Redis 7 (`docker-compose.yml`)
+- Prisma schema (`apps/api/prisma/schema.prisma`) and scripts
+- `apps/api/.env.example` with `DATABASE_URL` and `REDIS_URL`
+- Nest `PrismaService` scaffold for future repositories
+
+## v0.3.0 — 2025-09-01
+
+New: Web UI integrated with mock API (REST + Socket.IO) for live chat.
+
+- Chats list fetched server-side from `GET /chats`
+- Thread fetch + live updates via `socket.io-client` and `room:join`
+- Sending messages calls `POST /chats/:id/messages` with optimistic UI
+
+Snippet (`apps/web/components/ClientThread.tsx`):
+```tsx
+const onNew = (payload:{chatId:string; msg: Message}) => {
+  if (payload.chatId !== chatId) return;
+  setMessages(prev => [...prev, payload.msg]);
+};
+socket.on("message:new", onNew);
+```
+
 ## v0.2.0 — 2025-09-01
 
 New: Mock backend API scaffold (`apps/api`) using NestJS style with Fastify and Socket.IO.

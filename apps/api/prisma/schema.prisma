@@ -1,0 +1,95 @@
+// Prisma schema for IndiaChat (initial)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ConversationKind {
+  DIRECT
+  GROUP
+}
+
+enum ReceiptStatus {
+  DELIVERED
+  READ
+}
+
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  createdAt DateTime @default(now())
+  devices   Device[]
+  members   Membership[]
+  receipts  Receipt[]
+}
+
+model Device {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  name      String
+  createdAt DateTime @default(now())
+  messages  Message[]
+}
+
+model Conversation {
+  id        String        @id @default(cuid())
+  kind      ConversationKind
+  title     String?
+  createdAt DateTime       @default(now())
+  members   Membership[]
+  messages  Message[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  conversationId String
+  user           User         @relation(fields: [userId], references: [id])
+  userId         String
+  role           String       @default("member")
+  joinedAt       DateTime     @default(now())
+
+  @@unique([conversationId, userId])
+}
+
+model Message {
+  id               String       @id @default(cuid())
+  conversation     Conversation @relation(fields: [conversationId], references: [id])
+  conversationId   String
+  senderDevice     Device       @relation(fields: [senderDeviceId], references: [id])
+  senderDeviceId   String
+  body             String
+  createdAt        DateTime     @default(now())
+  receipts         Receipt[]
+  attachments      Attachment[]
+
+  @@index([conversationId, createdAt])
+}
+
+model Receipt {
+  id        String        @id @default(cuid())
+  message   Message       @relation(fields: [messageId], references: [id])
+  messageId String
+  user      User          @relation(fields: [userId], references: [id])
+  userId    String
+  status    ReceiptStatus
+  at        DateTime      @default(now())
+
+  @@index([userId, status])
+}
+
+model Attachment {
+  id         String   @id @default(cuid())
+  message    Message  @relation(fields: [messageId], references: [id])
+  messageId  String
+  url        String
+  mime       String
+  size       Int
+  width      Int?
+  height     Int?
+}
