@@ -65,3 +65,10 @@ Contributions and conventions: see `AGENTS.md`.
 - Redis (not yet used by app):
   - `docker exec -it indiachat_redis redis-cli`
   - `PING`, `DBSIZE`, `SCAN 0 COUNT 100`
+
+## Exporting Architecture PPT
+
+- Diagram source: `docs/architecture-diagram.txt`
+- Generate PPT (Windows with PowerPoint):
+  - `powershell -ExecutionPolicy Bypass -File scripts/make-architecture-ppt.ps1 -Output "docs/IndiaChat-Architecture.pptx"`
+  - Result: `docs/IndiaChat-Architecture.pptx` with title, diagram, and summary slides

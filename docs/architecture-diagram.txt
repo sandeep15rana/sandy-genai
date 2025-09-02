@@ -1,0 +1,26 @@
+Architecture Overview
+
++-----------------------------+            REST (JSON)            +------------------------------+
+|  Web App (Next.js 14, 3000) | --------------------------------> |  API (NestJS + Fastify, 4000)|
+|  - App Router (SSR fetch)   | <-------------------------------- |  /chats, /:id/messages       |
+|  - socket.io-client (WS)    | ======== WebSocket (Socket.IO) => |  Socket.IO ChatGateway       |
++-----------------------------+                                   +-------+----------------------+
+                                                                            |
+                                                                            | ChatsService
+                                                                            v
+                                                           +------------------------------+
+                                                           | PrismaService (if DATABASE_URL)|
+                                                           |   -> Postgres 15 (Docker)      |
+                                                           +------------------------------+
+                                                                            ^
+                                                                            | fallback (no DB)
+                                                           +------------------------------+
+                                                           | In-memory MockStore           |
+                                                           +------------------------------+
+
++------------------------------+
+| Redis 7 (Docker)             |
+| - Running; reserved for      |
+|   Socket.IO adapter/presence |
++------------------------------+
+

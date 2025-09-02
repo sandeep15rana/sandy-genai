@@ -93,3 +93,10 @@ export default function MessageComposer({ onSend }:{ onSend:(t:string)=>void }) 
 ```
 
 Next planned step: integrate a mock backend API for chat lists and message send/receive.
+## v0.4.2 — 2025-09-01
+
+Docs/Script: Added architecture diagram text and PowerPoint generator.
+
+- `docs/architecture-diagram.txt` contains the ASCII diagram
+- `scripts/make-architecture-ppt.ps1` creates `docs/IndiaChat-Architecture.pptx`
+- README includes usage instructions
